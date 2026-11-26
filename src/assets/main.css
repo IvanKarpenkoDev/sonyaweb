@@ -1,0 +1,405 @@
+@import "tailwindcss";
+
+:root {
+  /* Graphite Dark Neutral Ramp */
+  --bg-deep: #0D0D0E;
+  --bg-page: #121214;
+  --bg-card: #18181B;
+  --bg-card-hover: #1F1F23;
+  --bg-raised: #242429;
+  --bg-input: #161619;
+  
+  /* Hairlines */
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hairline-hover: rgba(255, 255, 255, 0.16);
+  --hairline-active: rgba(230, 57, 70, 0.4);
+
+  /* Single Accent: Darkroom Indicator Red */
+  --accent: #E63946;
+  --accent-hover: #D62828;
+  --accent-surface: rgba(230, 57, 70, 0.08);
+  --accent-contrast: #FFFFFF;
+
+  /* Three Text Roles */
+  --text-primary: #EDEDED;
+  --text-secondary: #A1A1A6;
+  --text-muted: #71717A;
+
+  /* Semantic */
+  --semantic-success: #4CC38A;
+  --semantic-error: #E5484D;
+
+  /* Typography */
+  --font-heading: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, monospace;
+
+  /* Easing curve */
+  --ease-unslop: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Base styles live in layers: unlayered rules would override every Tailwind utility (p-*, m-*, space-y-*). */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    letter-spacing: -0.03em;
+    line-height: 1.18;
+  }
+
+  h2 {
+    line-height: 1.22;
+  }
+
+  p, span, label, input, textarea, button {
+    font-family: var(--font-body);
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Kept unlayered on purpose: overrides Tailwind's built-in `container` max-widths. */
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-left: 36px;
+    padding-right: 36px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+@layer components {
+  /* Section Spacing */
+  .section-padding {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  @media (min-width: 768px) {
+    .section-padding {
+      padding-top: 96px;
+      padding-bottom: 96px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .section-padding {
+      padding-top: 120px;
+      padding-bottom: 120px;
+    }
+  }
+
+  /* Controls & Buttons (8px radius, comfortable height) */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    height: 44px;
+    padding: 0 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 150ms var(--ease-unslop), border-color 150ms var(--ease-unslop), color 150ms var(--ease-unslop), transform 100ms var(--ease-unslop);
+    text-decoration: none;
+    border: 1px solid transparent;
+    user-select: none;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background-color: var(--accent);
+    color: var(--accent-contrast);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--accent-hover);
+  }
+
+  .btn-secondary {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border-color: var(--hairline);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--bg-card-hover);
+    border-color: var(--hairline-hover);
+  }
+
+  /* Badges */
+  .badge-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .badge-rec {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    background-color: var(--accent-surface);
+    border: 1px solid rgba(230, 57, 70, 0.25);
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 16px;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .rec-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--accent);
+    border-radius: 50%;
+    opacity: 0.9;
+  }
+
+  /* Cards with 14px radius and quiet hairline */
+  .card-unslop {
+    background-color: var(--bg-card);
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    transition: background-color 150ms var(--ease-unslop), border-color 150ms var(--ease-unslop);
+  }
+
+  .card-unslop:hover {
+    border-color: var(--hairline-hover);
+  }
+
+  /* Form fields */
+  .field-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    color: var(--text-secondary);
+  }
+
+  .field-input {
+    display: block;
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    background-color: #141416;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    font-size: 16px;
+    line-height: 20px;
+    color: var(--text-primary);
+    transition: border-color 150ms var(--ease-unslop), box-shadow 150ms var(--ease-unslop);
+  }
+
+  @media (min-width: 640px) {
+    .field-input {
+      font-size: 14px;
+    }
+  }
+
+  .field-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .field-input:hover {
+    border-color: var(--hairline-hover);
+  }
+
+  .field-input:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
+  }
+
+  textarea.field-input {
+    height: auto;
+    min-height: 96px;
+    padding: 12px 14px;
+    line-height: 1.6;
+    resize: vertical;
+  }
+
+  /* Modals */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    overflow-y: auto;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(4px);
+  }
+
+  /* min-height wrapper instead of centering the overlay itself, so tall modals stay scrollable from the top */
+  .modal-wrapper {
+    display: flex;
+    min-height: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  @media (min-width: 640px) {
+    .modal-wrapper {
+      padding: 32px 24px;
+    }
+  }
+
+  .modal-panel {
+    position: relative;
+    width: 100%;
+    background-color: var(--bg-card);
+    border: 1px solid var(--hairline);
+    border-radius: 18px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    background-color: #141416;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .modal-body {
+    padding: 20px;
+  }
+
+  .modal-footer {
+    padding: 14px 20px;
+    background-color: #141416;
+    border-top: 1px solid var(--hairline);
+  }
+
+  @media (min-width: 640px) {
+    .modal-header {
+      padding: 18px 24px;
+    }
+
+    .modal-body {
+      padding: 24px;
+    }
+
+    .modal-footer {
+      padding: 14px 24px;
+    }
+  }
+
+  .modal-close {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-right: -6px;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    transition: background-color 150ms var(--ease-unslop), color 150ms var(--ease-unslop);
+  }
+
+  .modal-close:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: var(--text-primary);
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2D2D32;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3F3F46;
+}
+
+/* Fade animation */
+.fade-in {
+  animation: fadeIn 180ms var(--ease-unslop) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
